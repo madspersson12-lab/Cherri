@@ -24,23 +24,10 @@ Registration and login are implemented as an initial development flow. Passwords
 
 Requirements: Node.js 20+ and npm.
 
-1. Install dependencies:
-
-   `npm install`
-
-2. Create the local D1 database:
-
-   `npm run db:create`
-
-3. Apply the schema locally:
-
-   `npm run db:migrate:local`
-
-4. Start the Worker:
-
-   `npm run dev`
-
-5. Test `GET http://localhost:8787/health` and `GET http://localhost:8787/api/catalog`.
+1. Install dependencies with `npm install`.
+2. Apply the schema to Wrangler's local D1 database with `npm run db:migrate:local`.
+3. Start the Worker with `npm run dev`.
+4. Test `GET http://localhost:8787/health` and `GET http://localhost:8787/api/catalog`.
 6. Send JSON with `email` and a password of at least 12 characters to `POST http://localhost:8787/api/register`. Use the returned session token as a Bearer token for `GET /api/me` and `POST /api/logout`. `POST /api/login` accepts the same email and password.
 
 The initial credit package rows are imported as inactive drafts. They reflect the current website preview values only; they are not purchasable until prices are confirmed and packages are deliberately activated. Subscription plans are empty until subscription pricing and billing intervals are decided.
