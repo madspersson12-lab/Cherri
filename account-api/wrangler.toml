@@ -1,0 +1,14 @@
+name = "cherri-account-api"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cherri-account"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Set this to the exact deployed Cherri website origin before production.
+# Example: https://madspersson12-lab.github.io
+ALLOWED_ORIGIN = "http://localhost:8788"
