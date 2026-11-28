@@ -29,6 +29,10 @@ h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.06em;margin:36px 0 6px}.su
 
 /* Pre-made AI model gallery */
 .models-section{margin-top:34px}
+.age-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px}
+.age-filter{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:9px 17px;color:var(--muted);background:#ffffff08;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.age-filter:hover{border-color:#ff718c88;color:#fff}
+.age-filter.active{background:#fff;color:#241720;border-color:#fff;font-weight:750}
 .models-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .model-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#241d2b;min-width:0;transition:transform .18s,border-color .18s}
 .model-card:hover{transform:translateY(-3px);border-color:#ff718c99}
@@ -89,6 +93,12 @@ h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.06em;margin:36px 0 6px}.su
 
 <section class="models-section" aria-label="Pre-made AI models">
  <div class="section-title"><div><h2>Meet your models</h2><p>Choose a ready-made AI character to use in your next creation.</p></div></div>
+ <div class="age-filters" role="group" aria-label="Filter models by age range">
+  <button class="age-filter active" type="button" data-age-filter="all" aria-pressed="true">All</button>
+  <button class="age-filter" type="button" data-age-filter="18-25" aria-pressed="false">18–25</button>
+  <button class="age-filter" type="button" data-age-filter="25-40" aria-pressed="false">25–40</button>
+  <button class="age-filter" type="button" data-age-filter="40-plus" aria-pressed="false">40+</button>
+ </div>
  <div class="models-grid">
   <article class="model-card" data-model="ava"><img class="model-photo" src="models/ava.webp" alt="Ava, blonde model with a high ponytail" loading="lazy"><div class="model-card-info"><strong>Ava</strong><small>Blonde · Sporty · Confident</small><div class="model-actions"><button class="model-action" data-view-model="ava">View</button><button class="model-action primary" data-use-model="ava">Use model</button></div></div></article>
   <article class="model-card" data-model="sofia"><img class="model-photo" src="models/sofia.webp" alt="Sofia, brunette lifestyle model" loading="lazy"><div class="model-card-info"><strong>Sofia</strong><small>Brunette · Warm · Lifestyle</small><div class="model-actions"><button class="model-action" data-view-model="sofia">View</button><button class="model-action primary" data-use-model="sofia">Use model</button></div></div></article>
@@ -135,5 +145,12 @@ filterToggle.addEventListener('click',()=>setFiltersOpen(!filterPanel.classList.
 document.getElementById('filter-close').addEventListener('click',()=>setFiltersOpen(false));
 document.querySelectorAll('[data-quality]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-quality]').forEach(x=>x.classList.toggle('active',x===button));updateCreditEstimate();}));
 updateCreditEstimate();
+document.querySelectorAll('[data-age-filter]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-age-filter]').forEach(item=>{
+  const active=item===button;
+  item.classList.toggle('active',active);
+  item.setAttribute('aria-pressed',String(active));
+ });
+}));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));const filter=b.dataset.filter;document.querySelectorAll('.template').forEach(card=>card.hidden=filter!=='All'&&!card.dataset.category.split(' ').includes(filter));}));
 </script></body></html>
