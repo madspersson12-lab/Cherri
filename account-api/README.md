@@ -47,8 +47,8 @@ The initial credit package rows are imported as inactive drafts. They reflect th
 
 ## Cloud deployment
 
-1. Create a Cloudflare D1 database named `cherri-account`.
-2. Replace the placeholder `database_id` in `wrangler.toml` with the real D1 database ID.
+1. Create a Cloudflare D1 database named `cherri-account` (the `npm run db:create` command does this).
+2. Replace the local placeholder `database_id` in `wrangler.toml` with the real D1 database ID returned by Cloudflare.
 3. Set `ALLOWED_ORIGIN` to the exact production Cherri website origin.
 4. Apply migrations with `npm run db:migrate:remote`.
 5. Deploy with `npm run deploy`.
