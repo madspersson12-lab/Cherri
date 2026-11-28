@@ -13,8 +13,12 @@ This project uses a Cloudflare Worker and Cloudflare D1. The repository already 
 - Payments and idempotent payment events
 - `GET /health` database health check
 - `GET /api/catalog` for active subscription and credit packages
+- `POST /api/register` to create an account and zero-balance wallet
+- `POST /api/login` to verify credentials and issue a session
+- `GET /api/me` to return account, wallet and subscription access status
+- `POST /api/logout` to revoke a session
 
-Authentication, subscription enforcement, wallet mutations and payment webhooks are intentionally not exposed yet. They must be implemented server-side before the website is switched from its current demo behavior.
+Registration and login are implemented as an initial development flow. Passwords are hashed server-side with PBKDF2-HMAC-SHA-256 (310,000 iterations); only SHA-256 hashes of random session tokens are stored. Authenticated requests use `Authorization: Bearer <token>`. Rate limiting, email verification, password reset, production token-storage review and broader security hardening are still required before public launch. Subscription enforcement must also be applied independently by every protected generation endpoint.
 
 ## Local setup
 
@@ -36,10 +40,8 @@ Requirements: Node.js 20+ and npm.
 
    `npm run dev`
 
-5. Test:
-
-   - `GET http://localhost:8787/health`
-   - `GET http://localhost:8787/api/catalog`
+5. Test `GET http://localhost:8787/health` and `GET http://localhost:8787/api/catalog`.
+6. Send JSON with `email` and a password of at least 12 characters to `POST http://localhost:8787/api/register`. Use the returned session token as a Bearer token for `GET /api/me` and `POST /api/logout`. `POST /api/login` accepts the same email and password.
 
 The initial credit package rows are imported as inactive drafts. They reflect the current website preview values only; they are not purchasable until prices are confirmed and packages are deliberately activated. Subscription plans are empty until subscription pricing and billing intervals are decided.
 
